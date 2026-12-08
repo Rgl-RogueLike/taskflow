@@ -1,0 +1,14 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${POSTGRES_DB:taskflow}
+    username: ${POSTGRES_USER:taskflow_user}
+    password: ${POSTGRES_PASSWORD:taskflow_password}
+    driver-class-name: org.postgresql.Driver
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: debug
