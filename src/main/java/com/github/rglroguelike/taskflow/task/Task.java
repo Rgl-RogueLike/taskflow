@@ -130,11 +130,11 @@ public class Task {
         if (!(obj instanceof Task other)) {
             return false;
         }
-        return id != null && id.equals(other.id);
+        return getId() != null && getId().equals(other.getId());
     }
 
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        return Task.class.hashCode();
     }
 }

@@ -5,6 +5,7 @@ import com.github.rglroguelike.taskflow.common.NotFoundException;
 import com.github.rglroguelike.taskflow.security.CurrentUserService;
 import com.github.rglroguelike.taskflow.user.User;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,6 +21,7 @@ public class ProjectService {
         this.currentUserService = currentUserService;
     }
 
+    @Transactional
     public ProjectResponse create(ProjectRequest request) {
         User owner = currentUserService.getCurrentUser();
         String name = request.name().trim();
@@ -32,13 +34,15 @@ public class ProjectService {
         return ProjectResponse.from(project);
     }
 
+    @Transactional(readOnly = true)
     public List<ProjectResponse> findAll() {
         User owner = currentUserService.getCurrentUser();
-        return projectRepository.findAllByOwnerId(owner.getId()).stream()
+        return projectRepository.findAllByOwnerIdOrderByIdAsc(owner.getId()).stream()
                 .map(ProjectResponse::from)
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public ProjectResponse findById(Long id) {
         User owner = currentUserService.getCurrentUser();
         return projectRepository.findByIdAndOwnerId(id, owner.getId())

@@ -82,11 +82,11 @@ public class User {
         if (!(obj instanceof User other)) {
             return false;
         }
-        return id != null && id.equals(other.id);
+        return getId() != null && getId().equals(other.getId());
     }
 
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        return User.class.hashCode();
     }
 }
