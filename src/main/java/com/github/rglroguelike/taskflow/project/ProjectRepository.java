@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface ProjectRepository extends JpaRepository<Project, Long> {
 
-    List<Project> findAllByOwnerId(Long ownerId);
+    List<Project> findAllByOwnerIdOrderByIdAsc(Long ownerId);
 
     Optional<Project> findByIdAndOwnerId(Long id, Long ownerId);
 

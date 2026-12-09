@@ -69,11 +69,11 @@ public class Project {
         if (!(obj instanceof Project other)) {
             return false;
         }
-        return id != null && id.equals(other.id);
+        return getId() != null && getId().equals(other.getId());
     }
 
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        return Project.class.hashCode();
     }
 }
